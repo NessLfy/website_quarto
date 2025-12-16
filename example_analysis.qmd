@@ -1,0 +1,61 @@
+---
+title: "Example analysis"
+author: "My Name"
+date: "2024-06-15"
+format: 
+    html:
+        embed-resources: true
+        toc: true
+        toc_float: true
+        keep-md: true
+---
+
+## Introduction
+
+Here we can add a description of the analysis. 
+
+## Load packages
+
+We can load some packages we need.
+
+```{python}
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+```
+
+## Analysis
+
+And then we do some analysis
+
+```{python}
+# Load example dataset
+penguins = sns.load_dataset("penguins")
+# Simple scatter plot
+plt.figure(figsize=(8,6))
+sns.scatterplot(data=penguins, x="flipper_length_mm", y="bill_depth_mm", hue="species")
+plt.show()
+```
+
+## Session info
+
+Finally, we record the versions of the packages we used.
+
+<details>
+<summary><b>
+Session info
+</b></summary>
+```{python}
+import sys
+import pandas as pd
+import matplotlib
+import seaborn as sns
+
+print("Python version:", sys.version)
+print("pandas version:", pd.__version__)
+print("matplotlib version:", matplotlib.__version__)
+print("seaborn version:", sns.__version__)
+```
+</details>
+
